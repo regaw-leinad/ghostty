@@ -858,6 +858,7 @@ extension Ghostty {
         }
 
         override func mouseDown(with event: NSEvent) {
+            suppressNextLeftMouseUp = false
             guard let surface = self.surface else { return }
             let mods = Ghostty.ghosttyMods(event.modifierFlags)
             ghostty_surface_mouse_button(surface, GHOSTTY_MOUSE_PRESS, GHOSTTY_MOUSE_LEFT, mods)
